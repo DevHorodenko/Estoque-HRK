@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estoque HRK · Controle de estoque e vendas</title>
+<meta name="claude:search" content="Landing page e demo funcional de controle de estoque e vendas para pequenas lojas: caixa com Pix, cartão e dinheiro, vendas na live com o comentário meu 12, estoque com alerta de mínimo e lista de compras, relatórios de faturamento e lucro. Loja fictícia de games retrô. Visual escuro com dourado. Também chamado de PDV, frente de caixa ou gestão de estoque.">
+<meta name="description" content="Controle de estoque e vendas para pequenas lojas: caixa, vendas na live com o comentário &quot;meu 12&quot;, estoque com alerta de mínimo e lista de compras, e relatórios de faturamento e lucro.">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F2C14E'/%3E%3Cpath d='M8 12l8-4 8 4v9l-8 4-8-4z' fill='none' stroke='%23121212' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M8 12l8 4 8-4M16 16v9' fill='none' stroke='%23121212' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#topo"><i><svg viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v9"/></svg></i>Estoque HRK</a>
+  <nav aria-label="Seções">
+    <a href="#demo">Demo</a><a href="#problema">O problema</a><a href="#recursos">Recursos</a><a href="#como">Como funciona</a><a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+<section class="band hero" id="topo">
+  <div class="wrap">
+    <div>
+      <span class="kicker"><i class="dot" aria-hidden="true"></i>Sistema sob medida para pequenas lojas</span>
+      <h1><span>Saiba o que vendeu,</span> <span style="animation-delay:.08s">o que falta e</span> <span style="animation-delay:.16s">quanto sobrou.</span></h1>
+    </div>
+    <div>
+      <p>Caixa, vendas na live e estoque no mesmo lugar. Cada venda dá baixa na hora, o sistema avisa o que precisa comprar e mostra o lucro de verdade, não só o faturamento.</p>
+      <ul class="nums" id="nums"></ul>
+      <div class="cta"><a class="btn g" href="#caixa">Abrir o caixa</a><a class="btn" href="#live">Testar a venda na live</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="demo" style="padding-top:8px" aria-label="Demonstração">
+  <div class="wrap">
+    <div class="app">
+      <div class="abar">
+        <div class="tabs" role="tablist" aria-label="Telas do sistema">
+          <button class="tab" role="tab" id="t-caixa" data-go="caixa" aria-controls="v-caixa">Caixa <b id="cartcount" hidden></b></button>
+          <button class="tab" role="tab" id="t-live" data-go="live" aria-controls="v-live">Live <b id="livecount" hidden></b></button>
+          <button class="tab" role="tab" id="t-estoque" data-go="estoque" aria-controls="v-estoque">Estoque <b id="alertcount" class="r" hidden></b></button>
+          <button class="tab" role="tab" id="t-relatorios" data-go="relatorios" aria-controls="v-relatorios">Relatórios</button>
+        </div>
+        <div class="place"><span id="storename"></span><button class="lnk" data-a="reset">Reiniciar demo</button></div>
+      </div>
+
+      <div class="view" role="tabpanel" id="v-caixa" aria-labelledby="t-caixa"></div>
+      <div class="view" role="tabpanel" id="v-live" aria-labelledby="t-live"></div>
+      <div class="view" role="tabpanel" id="v-estoque" aria-labelledby="t-estoque"></div>
+      <div class="view" role="tabpanel" id="v-relatorios" aria-labelledby="t-relatorios"></div>
+    </div>
+    <p class="note">Demonstração com uma loja fictícia. O que você fizer fica salvo só no seu navegador. O comprovante da demo não é documento fiscal.</p>
+  </div>
+</section>
+
+<section class="band sec2 reveal" id="problema">
+  <div class="wrap">
+    <h2>Caderno, planilha e memória não fecham a conta</h2>
+    <p class="lead">Na maioria das lojas pequenas o estoque vive num caderno ou numa planilha que ninguém atualiza. Na live, alguém confere os comentários à mão. No fim do mês, você sabe quanto entrou, mas não quanto sobrou.</p>
+    <div class="ba">
+      <div>
+        <h3>Como costuma ser</h3>
+        <ul><li>Estoque anotado à mão, sempre desatualizado</li><li>Na live, o cliente digita nome e preço, e alguém confere tudo depois</li><li>Produto que já acabou continua sendo vendido, e aí é devolver o Pix</li><li>Compra de mercadoria no chute, sem saber o que gira</li></ul>
+      </div>
+      <div class="good">
+        <h3>Com o Estoque HRK</h3>
+        <ul><li>Venda no balcão, na live ou no WhatsApp dá baixa na hora</li><li>Na live o cliente comenta "meu 12" e a peça fica separada por ordem de chegada</li><li>Alerta de estoque mínimo e lista de compras pronta</li><li>Lucro, margem e produtos parados em um clique</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec2 reveal" id="recursos">
+  <div class="wrap">
+    <h2>O que o sistema faz</h2>
+    <p class="lead">Do balcão até a live, ajustado aos produtos e ao jeito de vender da sua loja.</p>
+    <div class="feat">
+      <div class="spot"><svg viewBox="0 0 44 44" fill="none" stroke="#F2C14E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="32" height="22" rx="3"/><path d="M14 36h16M22 30v6M12 15h10M12 21h6M28 15v8"/></svg><h3>Caixa rápido</h3><p>Busca por nome ou código, Pix, cartão ou dinheiro com troco, desconto e comprovante. Não deixa vender o que não tem.</p></div>
+      <div class="spot"><svg viewBox="0 0 44 44" fill="none" stroke="#F2C14E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="32" height="22" rx="4"/><circle cx="15" cy="20" r="3.5"/><path d="M23 17h9M23 23h6M14 37l4-6h8l4 6"/></svg><h3>Venda na live</h3><p>O cliente comenta "meu 12". O sistema lê o chat, separa a peça para quem chegou primeiro e põe o resto na fila de espera.</p></div>
+      <div class="spot"><svg viewBox="0 0 44 44" fill="none" stroke="#F2C14E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 15l14-7 14 7v15l-14 7-14-7z"/><path d="M8 15l14 7 14-7M22 22v15"/></svg><h3>Estoque com alerta</h3><p>Entradas com custo médio, ajustes de inventário, histórico de cada peça e lista de compras pelo ritmo de venda.</p></div>
+      <div class="spot"><svg viewBox="0 0 44 44" fill="none" stroke="#F2C14E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 36V8M8 36h28"/><path d="M14 30v-8M21 30V14M28 30v-11M35 30v-5"/></svg><h3>Relatórios de lucro</h3><p>Faturamento, lucro bruto, ticket médio, mais vendidos, canais e produtos parados. Exporta para o Excel.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec2 reveal" id="como">
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <p class="lead">Nada de sistema pronto que obriga a mudar a rotina. Eu adapto o controle à sua loja.</p>
+    <div class="route">
+      <div class="stop"><h3>Conversa</h3><p>Entendo como você vende hoje: balcão, live, WhatsApp, marketplace, e onde o estoque se perde.</p></div>
+      <div class="stop"><h3>Seu estoque dentro</h3><p>Importo seus produtos da planilha que você já tem, com códigos curtos para o caixa e para a live.</p></div>
+      <div class="stop"><h3>Teste na rotina</h3><p>Você usa uma versão de teste nas vendas de verdade antes de decidir qualquer coisa.</p></div>
+      <div class="stop"><h3>Melhoria contínua</h3><p>Ajustes e novas funções conforme o uso, com atualizações publicadas sem parar a loja.</p></div>
+    </div>
+    <p class="note">Precisa emitir nota fiscal? O sistema pode se conectar ao emissor que você já usa.</p>
+  </div>
+</section>
+
+<section class="band guar">
+  <div class="wrap">
+    <h2>Se não funcionar, ou se você não gostar, não paga.</h2>
+    <p>Antes de começar, a gente combina por escrito o que significa "funcionar" para a sua loja. O risco fica comigo.</p>
+  </div>
+</section>
+
+<section class="band sec2 contact" id="contato">
+  <div class="wrap">
+    <div><h2>Quer ver isso com os produtos da sua loja?</h2><p class="lead" style="margin-bottom:0">Me chama no Instagram e conta como você vende hoje. Respondo pessoalmente.</p></div>
+    <div class="cta"><a class="btn g" href="https://instagram.com/hrksolucoes">Chamar no Instagram</a><span class="note" style="align-self:center;margin:0">@hrksolucoes</span></div>
+  </div>
+</section>
+</main>
+
+<footer class="ft"><div class="wrap"><span>HRK Soluções · Sistemas sob medida para pequenos negócios</span><a href="https://instagram.com/hrksolucoes">@hrksolucoes</a></div></footer>
+
+<div id="toasts" aria-live="polite"></div>
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
