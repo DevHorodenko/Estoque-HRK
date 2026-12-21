@@ -68,7 +68,7 @@ export function checkout(S, cart, opts = {}) {
   const t = opts.t ?? Date.now();
   const tot = totals(items, opts.disc);
   const sale = {
-    id: nextId(S), t, items, ...tot,
+    id: S.sales.reduce((m, s) => Math.max(m, s.id), 0) + 1, t, items, ...tot,
     pay: opts.pay || 'pix', ch: opts.ch || 'loja', cust: opts.cust || '', canceled: false,
   };
   if (opts.paid != null && sale.pay === 'dinheiro') {
