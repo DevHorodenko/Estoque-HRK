@@ -100,8 +100,14 @@ export default {
       ctx.commit();
       ctx.toast(`Venda #${sale.id} cancelada. ${plural(sale.items.reduce((a, it) => a + it.qty, 0), 'peça voltou', 'peças voltaram')} para o estoque.`);
     },
-    csv: (b, ctx) => {
+    csv: async (b, ctx) => {
       const csv = toCSV(ctx.S.sales, LABELS);
+      // Dentro de um iframe com sandbox (ex.: prévia embutida) o download é bloqueado: copia.
+      if (window.self !== window.top) {
+        try { await navigator.clipboard.writeText(csv); ctx.toast('Vendas copiadas em CSV. É só colar no Excel.', 'ok'); }
+        catch { ctx.toast('Abra a demo em tela cheia para baixar o CSV.', 'w'); }
+        return;
+      }
       const url = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
       const a = Object.assign(document.createElement('a'), { href: url, download: `vendas-${new Date().toISOString().slice(0, 10)}.csv` });
       document.body.append(a);
