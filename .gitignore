@@ -1,0 +1,16 @@
+# SO
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Node (usado só para testes)
+node_modules/
+npm-debug.log*
+
+# Arquivos temporários
+*.log
+tmp/
